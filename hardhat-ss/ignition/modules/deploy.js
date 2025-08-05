@@ -16,7 +16,7 @@ async function main() {
 
     //Getting the contract address
     const contractAddr = await simpleStorage.getAddress()
-    console.log(`Hii contract addy ni: ${contractAddr}`)
+    console.log(`Hii contract address ni: ${contractAddr}`)
 }
 
 //Verify function
@@ -24,7 +24,7 @@ async function main() {
 //Contract address and args which are populated by the contracts constructor outputs.
 async function verify(contractAddr, args) {
     /*
-    The code in her is meant to 'verify and publish' as the code is being deployed.
+    The code in here is meant to 'verify and publish' as the code is being deployed.
         Option 1 - This done through API provided by the block explorer - Etherscan with a tutorial
         Option 2 (This is the simpler approach)- Hardhat building plugins
             Using the hardhat-toolbox plugin - Helps verify the source code for your solidity contracts.

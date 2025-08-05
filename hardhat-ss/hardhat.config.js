@@ -1,9 +1,5 @@
 require("@nomicfoundation/hardhat-toolbox")
 require("dotenv").config()
-// require("@nomicfoundation/hardhat-toolbox")
-/*
-    With the toolbox in place I don't have to have etherscan or waffle plugin mentioned here. 
-*/
 
 /** @type import('hardhat/config').HardhatUserConfig */
 
@@ -44,8 +40,3 @@ module.exports = {
     },
 }
 
-/*
-Changing imports to just hardhat-tools combines all the tools necessary to deploy contract. 
-    I am able to run yarn hardhat to verify the contract. 
-
-*/

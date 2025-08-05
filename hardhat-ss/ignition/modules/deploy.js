@@ -28,13 +28,13 @@ async function main() {
     const contractAddr = await simpleStorage.getAddress()
     console.log(`Hii contract address ni: ${contractAddr}`)
 
-    //Running the verify to make sure it is to our desired network 
-    if (network.config.chainId === 11155111 && process.env.ETHERSACN_API_KEY){
+    //Running the verify to make sure it is to our desired network
+    if (network.config.chainId == 11155111 && process.env.ETHERSCAN_API_KEY) {
         //Before verification we need to wait for transaction deployment
-        await simpleStorage.waitForDeployment(6)
+        await simpleStorage.waitForDeployment()
         //Verify the contract. Takes an argument address and since there are no constructor it will be an empty list
         //Remember verify is a promise
-        await verify(contractAddr,[])
+        await verify(contractAddr, [])
     }
 }
 
@@ -55,7 +55,8 @@ async function verify(contractAddr, args) {
     //Using the run package we should be able to run any yarn hardhat tasks
     //Import it at the top of the page and then write the following
     //We do verify:verify - because we will need to run yarn hardhat verify and in the verify task we will can add verify as our positional argument.
-    try {//running a try...catch because contract could already be verified and thus catch the err. 
+    try {
+        //running a try...catch because contract could already be verified and thus catch the err.
         await run("verify:verify", {
             isAddress: contractAddr,
             constructorArgumens: args,

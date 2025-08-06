@@ -62,3 +62,9 @@ main()
         console.error(error)
         process.exit(1)
     })
+
+/*
+The artifact folder hosts the compiled files. So if they are deleted and the cache as well, then new ones will be created. 
+This is also important when troubleshooting. You can delete the two folders and recompile them.
+
+ */

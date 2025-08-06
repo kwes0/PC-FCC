@@ -23,11 +23,9 @@ async function main() {
     if (network.config.chainId == 11155111 && process.env.ETHERSCAN_API_KEY) {
         console.log("Tulia tumochoe blocks...")
         await simpleStorage.deploymentTransaction().wait(6)
-        //Wait is method is called on the result of deploymentTransaction(), thus both called on each
 
         //await verify(contractAddr, [])
         await verify(simpleStorage.target, [])
-
     }
 
     // Interacting with contracts in hardhat
@@ -38,7 +36,6 @@ async function main() {
     await txnResponse.wait(1)
     const updatedValue = await simpleStorage.retrieve()
     console.log(`The new value is ${updatedValue}`)
-
 }
 
 async function verify(contractAddr, args) {
@@ -65,10 +62,3 @@ main()
         console.error(error)
         process.exit(1)
     })
-/*
-There was a bug in the verify code 
-    - in the function verify, where we run verify task, I wrote isAddress instead of address because it is the type we are looking for. 
-    - In the if statement, when verifying and passing the address, we go with simpleStorage.target instead of .address
-    - await simpleStorage.deploymentTransaction().wait(6) -> Wait is method is called on the result of deploymentTransaction(), thus both called on each
-
-*/

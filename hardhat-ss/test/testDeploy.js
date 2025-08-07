@@ -32,12 +32,4 @@ describe("Simplestorage", function () {
 
         assert.equal(updatedValue.toString(), expectedValue)
     })
-    //Describe the code to run the tests
-
-    // We can also house describe() with beforeEach() and it() within another describe()
-    //This is best practice for modularizing and separating our code.
-
-    // in order to run a specific test and not all of them we add grep and a keyword
-    // yarn hardhat test --grep store -> store is in the second test and not first. Onlu one test will run.
-    // we can also do a it.only(the input the test) to run a specific test.
 })

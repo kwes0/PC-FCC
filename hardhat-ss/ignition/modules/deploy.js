@@ -64,6 +64,7 @@ main()
     })
 
 /*
+yarn hardhat clean - This task clears the cache and deletes the artifact folder. 
 
  
  */

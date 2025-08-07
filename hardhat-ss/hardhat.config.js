@@ -7,22 +7,23 @@ require("./tasks/blockNumber") //Add task blockNumber.
 //Networks RPC_URL
 const SEPOLIA_RPC_URL = process.env.SEPOLIA_RPC_URL
 const GANACHE_RPC_URL = process.env.GANACHE_RPC_URL
+const LH_RPC_URL = process.env.LOCALHOST_RPC_URL
 
 //ACCOUNTS for private Key
 const SEPOLIA_PVT_KEY = process.env.SEPOLIA_PRIVATE_KEY
 const GANACHE_PVT_KEY = process.env.GANACHE_PRIVATE_KEY
+const LH_PVT_KEY = process.env.LOCALHOST_PRIVATE_KEY
 
 //API keys
 const ETHERSCAN_API_KEY = process.env.ETHERSCAN_API_KEY
 
 module.exports = {
     //Define the network explicitly
-    defaultNetwork: "hardhat",
+    defaultNetwork: "localhost",
     //Deploy to other networks as well.
     networks: {
         sepolia: {
             url: SEPOLIA_RPC_URL,
-
             accounts: [SEPOLIA_PVT_KEY],
             chainId: 11155111,
         },
@@ -30,6 +31,11 @@ module.exports = {
             url: GANACHE_RPC_URL,
             accounts: [GANACHE_PVT_KEY],
             chainId: 1337,
+        },
+        localhost: {
+            url:LH_RPC_URL,
+            accounts:[LH_PVT_KEY], //We don't need to place them because still because hardhat does it automatically
+            chainId:31337 //This is the same as the hardhat chain ID
         },
     },
 

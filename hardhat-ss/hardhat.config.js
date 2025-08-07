@@ -18,8 +18,9 @@ const LH_PVT_KEY = process.env.LOCALHOST_PRIVATE_KEY
 const ETHERSCAN_API_KEY = process.env.ETHERSCAN_API_KEY
 
 module.exports = {
-    //Define the network explicitly
+    //Define the default network explicitly
     defaultNetwork: "localhost",
+
     //Deploy to other networks as well.
     networks: {
         sepolia: {
@@ -35,7 +36,7 @@ module.exports = {
         localhost: {
             url:LH_RPC_URL,
             accounts:[LH_PVT_KEY], //We don't need to place them because still because hardhat does it automatically
-            chainId:31337 //This is the same as the hardhat chain ID
+            chainId:31337 //hardhat chainId
         },
     },
 

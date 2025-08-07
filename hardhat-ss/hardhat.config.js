@@ -1,5 +1,6 @@
 require("@nomicfoundation/hardhat-toolbox")
 require("dotenv").config()
+require("./tasks/blockNumber") //Add task blockNumber.
 
 /** @type import('hardhat/config').HardhatUserConfig */
 
@@ -40,3 +41,11 @@ module.exports = {
     },
 }
 
+//An example of a sample hardhat task in the config file - https://hardhat.org/hardhat-runner/docs/guides/tasks
+// task("accounts", " Prints the list of accounts", async (taskArgs, hre) => {
+//     const accounts = await hre.ethers.getSigners()
+
+//     for (const account of accounts) {
+//         console.log(account.address)
+//     }
+// })

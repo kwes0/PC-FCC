@@ -9,7 +9,7 @@ async function main() {
         await ethers.getContractFactory("SimpleStorage")
 
     //Deploy the contract now
-    console.log("Inatoka tu saa hii")
+    console.log("Tegea kiasi contract itoke...")
     const simpleStorage = await SimpleStorageFactory.deploy()
     //await the actual contract deployment
     await simpleStorage.waitForDeployment()
@@ -17,11 +17,11 @@ async function main() {
     //Getting the contract address
     const contractAddr = await simpleStorage.getAddress()
     console.log(`Hii contract address ni: ${contractAddr}`)
-    console.log(simpleStorage.address)
+    //console.log(simpleStorage.address) //This returns undefined so now we use .target to get the address.
 
     //Running the verify to make sure it is to our desired network
     if (network.config.chainId == 11155111 && process.env.ETHERSCAN_API_KEY) {
-        console.log("Tulia tumochoe blocks...")
+        console.log("Tegea kiasi block ziive...")
         await simpleStorage.deploymentTransaction().wait(6)
 
         //await verify(contractAddr, [])
@@ -39,7 +39,7 @@ async function main() {
 }
 
 async function verify(contractAddr, args) {
-    console.log("Wacha ni lole contract kama iko best")
+    console.log("Rada, contract iko best?!")
 
     try {
         await run("verify:verify", {
@@ -48,7 +48,7 @@ async function verify(contractAddr, args) {
         })
     } catch (e) {
         if (e.message.toLowerCase().includes("already verified")) {
-            console.log("Already verified")
+            console.log("Contract imeiva...")
         } else {
             console.log(e)
         }
